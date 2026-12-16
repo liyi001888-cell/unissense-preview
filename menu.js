@@ -55,28 +55,6 @@
     if (!nav.contains(event.target)) show(null);
   });
 
-  nav.querySelector('.terminal-entry > a').addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') expand(event.currentTarget);
-  });
-  nav.querySelectorAll('li > button[aria-controls]').forEach(button => {
-    button.addEventListener('click', () => {
-      if (button.nextElementSibling.hidden) expand(button);
-      else close(button);
-    });
-  });
-  nav.querySelectorAll('li').forEach(row => {
-    row.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'mouse') return;
-      for (const sibling of row.parentElement.children) {
-        if (sibling !== row) close(sibling.querySelector(':scope > [aria-expanded="true"]'));
-      }
-    });
-  });
-  nav.querySelectorAll('[aria-pressed]').forEach(model => {
-    model.addEventListener('click', () => {
-      nav.querySelectorAll('[aria-pressed]').forEach(item => item.setAttribute('aria-pressed', String(item === model)));
-    });
-  });
   nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => show(null)));
 
   function focusRow(list, index) {
