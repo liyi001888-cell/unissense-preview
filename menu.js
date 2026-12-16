@@ -1,6 +1,55 @@
 (() => {
   const nav = document.querySelector('.site-nav');
   const triggers = [...nav.querySelectorAll('.nav-group > button')];
+  const contact = nav.querySelector('[aria-haspopup="dialog"]');
+  const dialog = document.createElement('dialog');
+  dialog.id = 'contact-dialog';
+  dialog.setAttribute('aria-labelledby', 'contact-title');
+  dialog.setAttribute('aria-describedby', 'contact-description');
+  dialog.innerHTML = `
+    <form method="dialog">
+      <h2 id="contact-title" tabindex="-1" autofocus>联系我们</h2>
+      <p id="contact-description">如需了解产品与方案，请留下您的联系信息，我们的专属顾问和您联系</p>
+      <div class="contact-fields">
+        <input name="name" autocomplete="name" aria-label="姓名" placeholder="姓名 *" required>
+        <input type="tel" name="phone" autocomplete="tel" aria-label="电话" placeholder="电话 *" required>
+        <label>城市 *
+          <input name="city" autocomplete="address-level2" value="重庆市 重庆市" required>
+        </label>
+        <input name="wechat" aria-label="微信" placeholder="微信">
+        <input type="email" name="email" autocomplete="email" aria-label="邮箱" placeholder="邮箱">
+        <textarea name="notes" aria-label="备注" placeholder="备注"></textarea>
+      </div>
+      <button type="submit">提交</button>
+      <p role="status"></p>
+    </form>`;
+  document.body.append(dialog);
+  const form = dialog.querySelector('form');
+  const status = form.querySelector('[role="status"]');
+  form.addEventListener('input', event => {
+    event.target.setCustomValidity('');
+    status.textContent = '';
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    for (const field of form.querySelectorAll('[required]')) {
+      if (!field.value.trim()) {
+        field.setCustomValidity('请填写此项');
+        field.reportValidity();
+        return;
+      }
+    }
+    status.textContent = '当前为预览版，联系信息尚未发送。';
+  });
+  dialog.addEventListener('close', () => {
+    form.reset();
+    form.querySelectorAll('input').forEach(input => input.setCustomValidity(''));
+    status.textContent = '';
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+
   let active = null;
   let clicked = false;
   let closeTimer;
@@ -16,6 +65,7 @@
 
   function show(button) {
     clearTimeout(closeTimer);
+    if (button === contact) button = null;
     if (active === button) return;
     close(active);
     active = button;
@@ -33,6 +83,11 @@
       if (event.pointerType === 'mouse') show(button);
     });
     button.addEventListener('click', () => {
+      if (button === contact) {
+        show(null);
+        dialog.showModal();
+        return;
+      }
       if (active === button && clicked) return show(null);
       show(button);
       clicked = true;
@@ -69,7 +124,7 @@
     const list = target.closest('ul');
     const vertical = key === 'ArrowDown' || key === 'ArrowUp';
     const horizontal = key === 'ArrowLeft' || key === 'ArrowRight';
-    if (!list && vertical) {
+    if (!list && vertical && target !== contact) {
       show(target);
       focusRow(target.nextElementSibling, key === 'ArrowDown' ? 0 : -1);
     } else if (!list && horizontal) {

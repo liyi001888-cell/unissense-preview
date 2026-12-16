@@ -107,7 +107,29 @@
   letter-spacing: -.32px;
 }
 .company-more img { width: 18.56px; height: 18.56px; }
-.company-more:hover { text-decoration: underline; }
+/* 了解更多：箭头跟随文字颜色，保留原有占位。 */
+.news-more { align-self: flex-start; }
+:is(.company-more, .news-more, .overview-more):is(:hover, :focus-visible),
+.product-link:is(:hover, :focus-visible) > span {
+  color: #980080;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+:is(.company-more, .news-more, .overview-more):is(:hover, :focus-visible) img,
+.product-link:is(:hover, :focus-visible) > span img {
+  display: none;
+}
+:is(.company-more, .news-more, .overview-more):is(:hover, :focus-visible)::after,
+.product-link:is(:hover, :focus-visible) > span::after {
+  content: "";
+  width: 18.56px;
+  height: 18.56px;
+  background: currentColor;
+  -webkit-mask: url("assets/company-more.svg") center / contain no-repeat;
+  mask: url("assets/company-more.svg") center / contain no-repeat;
+}
+:is(.news-more, .overview-more):hover::after { width: 19px; height: 19px; }
 .products { padding: 50px 0 80px; }
 .product-grid {
   display: flex;

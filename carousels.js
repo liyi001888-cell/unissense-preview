@@ -77,7 +77,7 @@
       if (playing) timer = setInterval(() => move(1), 5000);
     });
   }
-  function continuousLoop(viewport, pauseOnHover) {
+  function continuousLoop(viewport, pauseOnHover, pixelsPerSecond) {
     if (!viewport || !viewport.children.length) return;
     const group = document.createElement('div');
     group.className = 'loop-group';
@@ -90,13 +90,13 @@
     const motion = track.animate([
       { transform: 'translateX(0)' },
       { transform: `translateX(${-cycle}px)` }
-    ], { duration: cycle / 32 * 1000, iterations: Infinity, easing: 'linear' });
+    ], { duration: cycle / pixelsPerSecond * 1000, iterations: Infinity, easing: 'linear' });
     motion.pause();
     playback(viewport.closest('section'), playing => {
       if (playing) motion.play();
       else motion.pause();
     }, pauseOnHover);
   }
-  continuousLoop(document.querySelector('.video-grid'), false);
-  continuousLoop(document.querySelector('.partner-row'), true);
+  continuousLoop(document.querySelector('.video-grid'), false, 24);
+  continuousLoop(document.querySelector('.partner-row'), true, 32);
 })();
