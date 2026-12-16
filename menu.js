@@ -7,6 +7,7 @@
   dialog.setAttribute('aria-labelledby', 'contact-title');
   dialog.setAttribute('aria-describedby', 'contact-description');
   dialog.innerHTML = `
+    <button type="button" class="contact-close" aria-label="关闭联系我们弹窗">×</button>
     <form method="dialog">
       <h2 id="contact-title" tabindex="-1" autofocus>联系我们</h2>
       <p id="contact-description">如需了解产品与方案，请留下您的联系信息，我们的专属顾问和您联系</p>
@@ -24,6 +25,7 @@
       <p role="status"></p>
     </form>`;
   document.body.append(dialog);
+  dialog.querySelector('.contact-close').addEventListener('click', () => dialog.close());
   const form = dialog.querySelector('form');
   const status = form.querySelector('[role="status"]');
   form.addEventListener('input', event => {

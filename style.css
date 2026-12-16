@@ -107,21 +107,19 @@
   letter-spacing: -.32px;
 }
 .company-more img { width: 18.56px; height: 18.56px; }
-/* 了解更多：箭头跟随文字颜色，保留原有占位。 */
+/* 了解更多：首页仅加下划线，内页文字与箭头同步变色。 */
 .news-more { align-self: flex-start; }
 :is(.company-more, .news-more, .overview-more):is(:hover, :focus-visible),
 .product-link:is(:hover, :focus-visible) > span {
-  color: #980080;
   text-decoration: underline;
   text-underline-offset: 2px;
   text-decoration-thickness: 1px;
 }
-:is(.company-more, .news-more, .overview-more):is(:hover, :focus-visible) img,
-.product-link:is(:hover, :focus-visible) > span img {
+body:not(.homepage) :is(.company-more, .news-more, .overview-more):is(:hover, :focus-visible) { color: #980080; }
+body:not(.homepage) :is(.company-more, .news-more, .overview-more):is(:hover, :focus-visible) img {
   display: none;
 }
-:is(.company-more, .news-more, .overview-more):is(:hover, :focus-visible)::after,
-.product-link:is(:hover, :focus-visible) > span::after {
+body:not(.homepage) :is(.company-more, .news-more, .overview-more):is(:hover, :focus-visible)::after {
   content: "";
   width: 18.56px;
   height: 18.56px;

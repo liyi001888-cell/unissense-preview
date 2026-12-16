@@ -3,6 +3,10 @@
 
   function selectSection() {
     const selected = links.find(link => link.hash === location.hash) || links[1];
+    const profile = selected.hash === '#brand';
+    document.querySelector('.about-tabs').hidden = profile;
+    document.querySelector('.profile-tagline').hidden = !profile;
+    document.querySelector('.news-tagline').hidden = profile;
     for (const link of links) {
       if (link === selected) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');

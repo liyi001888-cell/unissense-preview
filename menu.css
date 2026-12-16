@@ -138,7 +138,20 @@ body:has(#contact-dialog[open]) { overflow: hidden; }
 .contact-fields label input { display: block; border: 0; height: 24px; margin-top: 2px; padding: 0 4px; }
 .contact-fields textarea { height: 128px; padding-top: 7px; resize: none; }
 .contact-fields > :focus-within { border-color: #920783; }
-#contact-dialog button {
+#contact-dialog .contact-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  color: #555;
+  font: 32px/44px Arial, sans-serif;
+  cursor: pointer;
+}
+#contact-dialog .contact-close:is(:hover, :focus-visible) { color: #920783; }
+#contact-dialog button[type="submit"] {
   display: block;
   width: 187px;
   height: 48px;
