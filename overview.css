@@ -1,0 +1,24 @@
+.overview { font-family: MiSans, sans-serif; }
+.overview-list { width: 1203px; margin: auto; padding: 50px 0 118px; }
+.overview-heading { text-align: center; margin-bottom: 80px; }
+.overview-heading h2 { font: 400 40px/53px MiSans, sans-serif; }
+.overview-heading p { color: #595959; margin-top: 16px; line-height: 24px; }
+.overview-list article {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 58px;
+  color: #000000d9;
+}
+.overview-list article + article { margin-top: 48px; }
+.overview-list h3 { font: 500 36px/48px MiSans, sans-serif; letter-spacing: -.6px; }
+.overview-list article p { margin: 12px 0; font-size: 16px; line-height: 30px; }
+.overview-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+  line-height: 21px;
+  text-decoration: none;
+}
+.overview-more img { opacity: .6; }
+a.overview-more:hover { color: #980080; }

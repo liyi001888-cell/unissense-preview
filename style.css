@@ -96,7 +96,7 @@
   font-weight: 400;
   text-align: left;
 }
-.company-summary { margin-top: 16px; line-height: 21px; }
+.company-summary { margin-top: 16px; line-height: 24px; }
 .company-more {
   display: flex;
   width: fit-content;

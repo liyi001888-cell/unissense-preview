@@ -36,7 +36,7 @@
 .press-list article { display: grid; grid-template-columns: 288px 1fr; gap: 24px; }
 .press-list article > div { display: flex; flex-direction: column; }
 .press-list h2 { font: 500 24px/32px MiSans, sans-serif; letter-spacing: -.6px; color: #000000d9; }
-.press-list p { margin-top: 16px; }
+.press-list p { margin-top: 16px; line-height: 24px; }
 .news-more { display: flex; gap: 8px; margin: auto 0 2px; font-size: 17px; line-height: 20px; letter-spacing: -.32px; }
 .film-list, .ip-list { grid-template-columns: 1fr 1fr; }
 .film-cover { position: relative; display: block; padding: 0; cursor: pointer; background: black; }
@@ -45,7 +45,7 @@
 .film-list h2 { font-size: 18px; font-weight: 500; line-height: 24px; margin-top: 16px; }
 .ip-list article > img { height: 328.5px; object-fit: cover; }
 .ip-list h2 { font-size: 18px; font-weight: 500; line-height: 24px; }
-.ip-list p { margin: 16px 0; min-height: 48px; }
+.ip-list p { margin: 16px 0; min-height: 48px; line-height: 24px; }
 .ip-list article > div::after {
   content: "";
   display: block;
