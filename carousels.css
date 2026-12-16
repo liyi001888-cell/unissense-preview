@@ -1,0 +1,50 @@
+.news-grid.is-carousel { width: max-content; }
+.news-grid.is-moving {
+  transition: transform 550ms cubic-bezier(.22,.61,.36,1);
+  will-change: transform;
+}
+.news-controls {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.news-controls { display: none; align-items: center; gap: 8px; }
+.news:has(.is-carousel) .news-controls { display: flex; }
+.news-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 42px;
+  border-radius: 24px;
+  background: white;
+  cursor: pointer;
+}
+.news-controls button:focus-visible, .news:focus-visible {
+  outline: 2px solid #7852a8;
+  outline-offset: 2px;
+}
+.loop-track, .loop-group {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  width: max-content;
+}
+.carousel-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .news:not(:hover,:focus-within) .news-controls {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .news-grid.is-moving { transition: none; }
+}
