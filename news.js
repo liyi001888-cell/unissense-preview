@@ -65,29 +65,53 @@
   window.addEventListener('hashchange', selectSection);
   selectSection();
 
-  // 「依托集团技术底座，深耕行业场景」能力轮播：01-05 依次自动播放，鼠标停留或点击缩略图时切换并暂停。
   const abilities = document.querySelector('.profile-abilities');
-  if (abilities) {
-    const tabs = [...abilities.querySelectorAll('.profile-abilities-nav button')];
-    const slides = [...abilities.querySelectorAll('.profile-abilities-socials li')];
-    const hero = abilities.querySelector('.profile-abilities-hero');
-    let current = 0, timer;
-    const show = index => {
-      current = (index + tabs.length) % tabs.length;
-      tabs.forEach((tab, i) => tab.classList.toggle('is-active', i === current));
-      slides.forEach((slide, i) => slide.classList.toggle('is-active', i === current));
-      hero.src = `assets/five/0${current + 1}.png`;
-      hero.alt = slides[current].querySelector('h3').textContent;
-    };
-    const stop = () => clearInterval(timer);
-    const start = () => {
-      stop();
-      timer = setInterval(() => show(current + 1), 4000);
-    };
-    tabs.forEach((tab, index) => tab.addEventListener('click', () => { show(index); stop(); }));
-    abilities.addEventListener('pointerenter', stop);
-    abilities.addEventListener('pointerleave', start);
-    show(0);
-    start();
+  const nav = abilities.querySelector('.profile-abilities-nav');
+  const buttons = [...nav.querySelectorAll('button')];
+  const hero = abilities.querySelector('img');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let visible = false;
+  let hovering = false;
+  let timer;
+
+  function show(index) {
+    current = index;
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+    hero.src = buttons[index].dataset.image;
   }
+
+  function schedule() {
+    clearInterval(timer);
+    if (visible && !document.hidden && !hovering && !nav.matches(':has(:focus-visible)') && !reducedMotion.matches) {
+      timer = setInterval(() => show((current + 1) % buttons.length), 4000);
+    }
+  }
+
+  buttons.forEach((button, index) => {
+    const select = () => {
+      show(index);
+      schedule();
+    };
+    button.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch') return;
+      hovering = true;
+      select();
+    });
+    button.addEventListener('focus', select);
+    button.addEventListener('click', select);
+  });
+  nav.addEventListener('pointerleave', () => {
+    hovering = false;
+    schedule();
+  });
+  nav.addEventListener('focusout', () => queueMicrotask(schedule));
+  document.addEventListener('visibilitychange', schedule);
+  reducedMotion.addEventListener('change', schedule);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) buttons.slice(1).forEach(button => { new Image().src = button.dataset.image; });
+    if (!visible) show(0);
+    schedule();
+  }).observe(abilities);
 })();

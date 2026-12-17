@@ -41,7 +41,7 @@ header {
   position: absolute;
   bottom: 0;
   left: 16px;
-  width: min(56px, 100% - 32px);
+  width: 64px;
   height: 2px;
   background: #920783;
 }
@@ -56,6 +56,7 @@ header {
 }
 .site-nav ul[hidden] { display: none; }
 .nav-group > ul {
+  box-shadow: 0 6px 24px rgb(18 44 70 / 10%);
   --menu-gap: 7px;
   left: 0;
   top: calc(100% + var(--menu-gap));
@@ -88,6 +89,25 @@ header {
   text-decoration: underline;
   text-underline-position: from-font;
 }
+#solution-menu { width: 278px; }
+#solution-menu li + li { margin-top: 16px; }
+#solution-menu li + li::before {
+  content: "";
+  position: absolute;
+  inset: -8px 16px auto;
+  border-top: 1px dashed #ddd;
+}
+#solution-menu li > div { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; }
+.scenario-links a {
+  min-width: 60px;
+  padding: 0 10px;
+  background: #f3f3f3;
+  text-align: center;
+  font: 400 14px/32px MiSans, sans-serif;
+  color: inherit;
+  text-decoration: none;
+}
+.scenario-links a:is(:hover,:focus-visible) { background: #920783; color: #fff; }
 .site-nav li > ul { left: 100%; top: 0; }
 .site-nav :is(a,button):focus-visible, .home-logo:focus-visible {
   outline: 2px solid #7852a8;

@@ -7,19 +7,22 @@
 .profile-intro { margin-bottom: 50px; }
 .profile-intro > div { padding: 56px 48px 0; }
 .profile-intro h2 { color: #b01e86; margin-bottom: 16px; }
-.profile-abilities { display: flex; gap: 24px; padding: 24px; background: #fff; }
-.profile-abilities-nav { display: flex; flex-direction: column; gap: 12px; }
-.profile-abilities-nav button { padding: 0; cursor: pointer; background: none; border: 2px solid transparent; }
-.profile-abilities-nav button.is-active { border-color: #0080ff; }
-.profile-abilities-nav img { display: block; }
-.profile-abilities-stage { position: relative; flex: 1; }
-.profile-abilities-hero { width: 100%; height: 560px; object-fit: cover; }
-.profile-abilities-socials { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 20px 24px; list-style: none; background: #fffffff2; }
-.profile-abilities-socials li { display: none; gap: 12px; align-items: flex-start; }
-.profile-abilities-socials li.is-active { display: flex; }
-.profile-abilities-socials span { flex: none; padding: 2px 8px; font: 600 16px/24px MiSans, sans-serif; color: #fff; background: #0080ff; }
-.profile-abilities-socials h3 { flex: none; font-weight: 500; }
-.profile-abilities-socials p { font-size: 14px; line-height: 22px; color: #000000d9; }
+.profile > section:has(.profile-abilities) > h2 { color: #1a1a1a; }
+.profile-abilities-hero { width: 600px; height: 900px; object-fit: cover; }
+.profile-abilities-nav { flex: 1; display: grid; grid-template-rows: repeat(5, 180px); }
+.profile-abilities-nav button {
+  padding: 0 24px;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+  font: 300 16px/26px MiSans, sans-serif;
+}
+.profile-abilities-nav strong { display: flex; align-items: center; gap: 8px; font: 500 24px/32px MiSans, sans-serif; }
+.profile-abilities-nav strong span { padding: 0 6px; background: #ddd; font: 600 16px/24px MiSans, sans-serif; }
+.profile-abilities-nav [aria-pressed="true"] { background: #eef4ff; }
+.profile-abilities-nav [aria-pressed="true"] strong span { background: #0080ff; color: white; }
+.profile-abilities-nav button:focus-visible { outline: 2px solid #0080ff; outline-offset: -2px; }
+.ability-description { display: -webkit-box; margin-top: 16px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .profile-group article { display: flex; align-items: center; gap: 58px; background: #f7f9fa; }
 .profile-group article:not(:first-child) { margin-top: 24px; }
 .profile-group article > div { width: 718px; }

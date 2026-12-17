@@ -9,11 +9,20 @@
   <link rel="stylesheet" href="style.css?v=design1217">
   <link rel="stylesheet" href="templates.css?v=1">
   <link rel="stylesheet" href="catalog.css?v=1216plain">
-  <link rel="stylesheet" href="solutions.css?v=leading24">
-  <script src="solutions.js" defer></script>
-<link rel="stylesheet" href="menu.css?v=design1217"></head>
+  <link rel="stylesheet" href="solutions.css?v=scene1217">
+  <script src="solutions.js?v=scene1217" defer></script>
+<link rel="stylesheet" href="menu.css?v=scene1217"></head>
 <body class="template-page">
 <header><a class="home-logo" href="index.html" aria-label="紫光汇智，返回首页"><div class="logo" role="img" aria-label="紫光汇智 UNISSENSE"><img src="assets/e5d047227f037d89.svg" style="position:absolute;left:0;top:0" alt=""><div class="logotype"><img src="assets/52ee59670fc697f0.svg" style="" alt=""><img src="assets/b689a1113a0fe204.svg" style="" alt=""><img src="assets/c3927b98e7ff6f48.svg" style="" alt=""><img src="assets/918d2b7580c09f14.svg" style="" alt=""></div><img src="assets/7575e67cc8b1678c.svg" style="position:absolute;left:34.1px;top:17.49px" alt=""></div></a><nav aria-label="主导航" class="site-nav">
+  <div class="nav-group">
+    <button type="button" aria-expanded="false" aria-controls="brand-menu">关于汇智</button>
+    <ul id="brand-menu" aria-label="关于汇智" hidden>
+      <li><a href="news.html#brand">关于我们</a></li>
+      <li><a href="news.html#news">公司新闻</a></li>
+      <li><a href="news.html#videos">宣传视频</a></li>
+      <li><a href="news.html#ip">数字IP</a></li>
+    </ul>
+  </div>
   <div class="nav-group">
     <button type="button" aria-expanded="false" aria-controls="product-menu">产品中心</button>
     <ul id="product-menu" aria-label="产品中心" hidden>
@@ -28,8 +37,22 @@
   <div class="nav-group">
     <button type="button" aria-expanded="false" aria-controls="solution-menu" aria-current="page">解决方案</button>
     <ul id="solution-menu" aria-label="解决方案" hidden>
-      <li><a href="solutions.html#cloud">云桌面综合解决方案</a></li>
-      <li><a href="solutions.html#drone">无人机综合解决方案</a></li>
+      <li>
+        <div>云桌面综合解决方案</div>
+        <div class="scenario-links">
+          <a href="solutions.html#cloud-health">医疗</a>
+          <a href="solutions.html#cloud-education">教育</a>
+          <a href="solutions.html#cloud-office">办公</a>
+        </div>
+      </li>
+      <li>
+        <div>无人机综合解决方案</div>
+        <div class="scenario-links">
+          <a href="solutions.html#drone-safety">公共安全</a>
+          <a href="forest.html">森林防火</a>
+          <a href="solutions.html#drone-water">水利巡查</a>
+        </div>
+      </li>
       <li><a href="solutions.html#operations">智能运维解决方案</a></li>
     </ul>
   </div>
@@ -49,96 +72,23 @@
     </ul>
   </div>
   <div class="nav-group">
-    <button type="button" aria-expanded="false" aria-controls="brand-menu">关于汇智</button>
-    <ul id="brand-menu" aria-label="关于汇智" hidden>
-      <li><a href="news.html#brand">关于我们</a></li>
-      <li><a href="news.html#news">公司新闻</a></li>
-      <li><a href="news.html#videos">宣传视频</a></li>
-      <li><a href="news.html#ip">数字IP</a></li>
-    </ul>
-  </div>
-  <div class="nav-group">
     <button type="button" aria-haspopup="dialog" aria-controls="contact-dialog">联系合作</button>
   </div>
 </nav></header>
-<main data-figma="45:2009">
+<main class="scenario-detail">
   <section class="solutions-banner">
-    <h1>解决方案</h1>
-    <p>开箱即用 ｜ 信创兼容 ｜ 本地运算 ｜ 集中管控</p>
+    <h1></h1>
+    <p></p>
   </section>
-  <div class="solutions-filters">
-    <div class="catalog-bar" role="group" aria-label="筛选解决方案">
-      <div data-filter="cloud" role="group" aria-label="云桌面">
-        <span>云桌面</span>
-        <button value="cloud" aria-pressed="true">全部</button>
-        <button value="cloud-office" aria-pressed="false">办公</button>
-        <button value="cloud-health" aria-pressed="false">医疗</button>
-        <button value="cloud-education" aria-pressed="false">教育</button>
-      </div>
-      <div data-filter="drone" role="group" aria-label="智飞">
-        <button value="drone" aria-label="智飞全部方案" aria-pressed="false">智飞</button>
-        <i class="divider" aria-hidden="true"></i>
-        <button value="drone-safety" aria-pressed="false">公共安全</button>
-        <button value="drone-forest" aria-pressed="false">森林防火</button>
-        <button value="drone-water" aria-pressed="false">水利巡查</button>
-      </div>
-      <div data-filter="operations" role="group" aria-label="智能">
-        <span>智能</span>
-        <button value="operations" aria-pressed="false">全部</button>
-      </div>
+  <article>
+    <img width="584" height="329" alt="">
+    <div>
+      <h2>方案概述</h2>
+      <p></p>
+      <h2>应用场景</h2>
+      <p></p>
     </div>
-  </div>
-  <section class="solutions-grid" aria-label="解决方案列表" aria-live="polite">
-    <article class="solution-card" data-scene="cloud-office">
-      <img src="assets/solutions-hospital.png" width="584" height="329" alt="">
-      <div>
-        <h2><span>办公</span>云桌面医疗场景解决方案</h2>
-        <p>面向医院门诊、医护工作站、办公与科研等场景，以融合架构应对差异化终端需求，助力医院打造安全、连续、便捷的数字化工作空间</p>
-      </div>
-    </article>
-    <article class="solution-card" data-scene="cloud-health">
-      <img src="assets/solutions-office.png" width="584" height="329" alt="">
-      <div>
-        <h2><span>医疗</span>云桌面医疗场景解决方案</h2>
-        <p>面向医院门诊、医护工作站、办公与科研等场景，以融合架构应对差异化终端需求，助力医院打造安全、连续、便捷的数字化工作空间</p>
-      </div>
-    </article>
-    <article class="solution-card" data-scene="cloud-education">
-      <img src="assets/solutions-classroom.png" width="584" height="329" alt="">
-      <div>
-        <h2><span>教育</span>云桌面医疗场景解决方案</h2>
-        <p>面向医院门诊、医护工作站、办公与科研等场景，以融合架构应对差异化终端需求，助力医院打造安全、连续、便捷的数字化工作空间</p>
-      </div>
-    </article>
-    <article class="solution-card" data-scene="drone-safety" hidden>
-      <img src="assets/68bcc6ee52f8a654.png" width="584" height="329" alt="">
-      <div>
-        <h2><span>公共安全</span>智飞无人机公共安全解决方案</h2>
-        <p>面向日常巡查与应急救援，利用无人机从空中查看现场情况，为地面人员提供实时画面。</p>
-      </div>
-    </article>
-    <a class="solution-card" data-scene="drone-forest" href="forest.html" hidden>
-      <img src="assets/template-23-5960.raw.png" width="584" height="329" alt="">
-      <div>
-        <h2><span>森林防火</span>智飞无人机森林防火解决方案</h2>
-        <p>机场无人值守、航线自主巡护、烟火双模识别。让火情在地面看见之前，先从空中被发现。</p>
-      </div>
-    </a>
-    <article class="solution-card" data-scene="drone-water" hidden>
-      <img src="assets/template-24-6119.raw.png" width="584" height="329" alt="">
-      <div>
-        <h2><span>水利巡查</span>智飞无人机水利巡查解决方案</h2>
-        <p>沿河道、堤岸与水库开展空中巡查，记录岸线变化和异常点位，方便巡查人员复核。</p>
-      </div>
-    </article>
-    <article class="solution-card" data-scene="operations" hidden>
-      <img src="assets/template-23-2159.raw.png" width="584" height="329" alt="">
-      <div>
-        <h2><span>智能运维</span>视频监控运维解决方案</h2>
-        <p>集中查看视频监控设备的运行状态和异常告警，跟踪故障处理进度，方便运维人员排查问题。</p>
-      </div>
-    </article>
-  </section>
+  </article>
 </main>
 <footer class="brand-footer" id="footer">
   <div class="brand-intro">
@@ -158,5 +108,5 @@
     </div>
   </div>
 </footer>
-<script src="menu.js?v=contactClose1216" defer></script></body>
+<script src="menu.js?v=scene1217" defer></script></body>
 </html>

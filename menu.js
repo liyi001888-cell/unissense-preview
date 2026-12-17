@@ -115,8 +115,8 @@
   nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => show(null)));
 
   function focusRow(list, index) {
-    const rows = list.children;
-    const target = rows[(index + rows.length) % rows.length].firstElementChild;
+    const rows = [...list.querySelectorAll('a, li > span, li > button')];
+    const target = rows[(index + rows.length) % rows.length];
     if (target.matches('span')) target.tabIndex = -1;
     target.focus();
   }
@@ -135,11 +135,15 @@
       if (active) show(next);
       next.focus();
     } else if (list && vertical) {
-      const i = [...list.children].indexOf(target.parentElement);
+      const i = [...list.querySelectorAll('a, li > span, li > button')].indexOf(target);
       focusRow(list, i + (key === 'ArrowDown' ? 1 : -1));
-    } else if (list && key === 'ArrowRight' && target.hasAttribute('aria-controls')) {
-      expand(target);
-      focusRow(target.nextElementSibling, 0);
+    } else if (horizontal && target.closest('.scenario-links')) {
+      const next = key === 'ArrowRight' ? target.nextElementSibling : target.previousElementSibling;
+      if (next) next.focus();
+      else if (key === 'ArrowLeft') {
+        active.focus();
+        show(null);
+      }
     } else if (list && key === 'ArrowLeft') {
       const parent = list.previousElementSibling;
       parent.focus();
