@@ -1,5 +1,4 @@
-.about-tabs[hidden] { display: none; }
-.about-tabs[hidden] + .about-content { margin-block: 0; }
+.about-content:has(.profile:not([hidden])) { margin-block: 0; }
 .profile { padding-top: 50px; font: 300 16px/26px MiSans, sans-serif; }
 .profile h2, .profile h3 { font: 400 24px/32px MiSans, sans-serif; }
 .profile > section { padding: 100px 0 50px; }

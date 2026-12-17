@@ -84,6 +84,7 @@ header {
 }
 .site-nav li > :is(a,button,span):is(:hover,:focus-visible,[aria-expanded="true"],[aria-pressed="true"]) {
   background: #f5f5f5;
+  box-shadow: inset 2px 0 #920783;
   text-decoration: underline;
   text-underline-position: from-font;
 }
