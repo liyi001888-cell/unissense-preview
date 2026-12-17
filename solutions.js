@@ -11,11 +11,6 @@
       summary: 'NEX VOI 采用管理机模式快速部署教学机房。终端在本地运行教学软件，管理员在云端统一管理桌面镜像和策略。一台终端可配置多套镜像，方便不同课程共用同一间机房。',
       usage: '教师可按课表切换通识课、编程和 3D 实训所需的桌面环境。无纸化考试时统一切换到考试镜像，平时隐藏该镜像，避免学生误操作。'
     },
-    'cloud-office': {
-      title: '云桌面办公场景解决方案', image: 'solutions-office.png',
-      summary: '按岗位分配桌面资源，集中管理办公应用与终端配置。',
-      usage: '新员工入职时分配标准办公桌面，跨工位办公时通过个人账号访问原有工作环境。'
-    },
     'drone-traffic': {
       title: '智飞无人机交通治理解决方案', image: '68bcc6ee52f8a654.png',
       summary: '利用无人机从空中查看道路通行情况，将路口和拥堵路段的实时画面传给地面人员。',
@@ -38,11 +33,47 @@
     }
   };
 
+  const main = document.querySelector('.scenario-detail');
+  const office = document.querySelector('.office');
+  const tabs = [...office.querySelectorAll('[role="tab"]')];
+
+  function selectPlan(selected) {
+    for (const tab of tabs) {
+      const active = tab === selected;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+    }
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectPlan(tab));
+    tab.addEventListener('keydown', event => {
+      const positions = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      };
+      if (!Object.hasOwn(positions, event.key)) return;
+      event.preventDefault();
+      const next = tabs[positions[event.key]];
+      selectPlan(next);
+      next.focus();
+    });
+  });
+
   function renderScene() {
     const key = location.hash.slice(1);
     if (key === 'drone-forest') return location.replace('forest.html');
+    main.hidden = key === 'cloud-office';
+    office.hidden = !main.hidden;
+    if (!office.hidden) {
+      document.title = office.querySelector('h1').textContent + ' · 紫光汇智';
+      selectPlan(tabs[0]);
+      return;
+    }
     const scene = Object.hasOwn(scenes, key) ? scenes[key] : scenes[key === 'drone' ? 'drone-safety' : 'cloud-health'];
-    const main = document.querySelector('.scenario-detail');
     document.title = scene.title + ' · 紫光汇智';
     main.querySelector('h1').textContent = scene.title;
     const category = scene.title.startsWith('智飞无人机') ? '无人机解决方案' : '云桌面解决方案';
