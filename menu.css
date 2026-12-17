@@ -5,6 +5,10 @@ header {
   height: 64px;
   padding: 0 42px;
 }
+/* 内页已按 1920 等比缩放，宽屏首页仅对导航补齐同一比例。 */
+@media (min-width: 1920px) {
+  .homepage > header { width: 1920px; zoom: calc(100vw / 1920px); }
+}
 .home-logo {
   display: block;
   color: inherit;
