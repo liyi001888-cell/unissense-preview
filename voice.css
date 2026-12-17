@@ -1,0 +1,44 @@
+.voice { font-family: MiSans, "PingFang SC", sans-serif; }
+.voice-banner {
+  height: 400px;
+  padding: 133px 0 0 411px;
+  color: white;
+  background: linear-gradient(90deg, #07090e 54%, transparent 65%, transparent 91%, #07090e),
+    #07090e url("assets/overview-voice.png") right 110px center / auto 400px no-repeat;
+}
+.voice-banner h1 { font: 400 60px/92px MiSans, sans-serif; }
+.voice-banner p { margin-top: 4px; font-size: 20px; line-height: 38px; }
+.voice-features {
+  display: grid;
+  grid-template-columns: repeat(3, 400px);
+  justify-content: center;
+  row-gap: 52px;
+  padding: 80px 0;
+  text-align: center;
+  color: #000;
+  background: #f5f5f5;
+  font-family: "PingFang SC", sans-serif;
+}
+.voice-features img { margin: 0 auto 20px; mix-blend-mode: multiply; }
+.voice-features h2 { font-size: 18px; line-height: 26px; font-weight: 600; }
+.voice-features p { max-width: 308px; margin: auto; font-size: 14px; line-height: 26px; text-wrap: balance; }
+.voice .overview-list article { grid-template-columns: 1fr 400px; align-items: center; }
+.voice .overview-list h3 { font-size: 40px; line-height: 53px; }
+.voice-scenes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 1200px;
+  margin: 0 auto 96px;
+}
+.voice-scenes h2 { grid-column: 1 / -1; text-align: center; font: 400 40px/53px MiSans, sans-serif; margin-bottom: 41px; }
+.voice-scenes article { position: relative; color: white; }
+.voice-scenes img { width: 100%; object-fit: cover; }
+.voice-scenes article div {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 80px 32px 48px;
+  background: linear-gradient(transparent, #0009 52%, #000d);
+}
+.voice-scenes h3 { font: 600 24px/28px MiSans, sans-serif; }
+.voice-scenes p { margin-top: 16px; font-size: 17px; line-height: 24px; letter-spacing: -.32px; }
