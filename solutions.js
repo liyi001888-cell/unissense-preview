@@ -6,9 +6,10 @@
       usage: '门诊诊室使用统一的业务桌面，护士站按班次切换账号，科研人员使用独立的桌面环境。'
     },
     'cloud-education': {
-      title: '云桌面教育场景解决方案', image: 'solutions-classroom.png',
-      summary: '按课程配置教学桌面，集中管理机房的软件版本和教学环境。',
-      usage: '日常教学按课表切换课程镜像，考试时统一部署考试环境，结束后恢复教学桌面。'
+      title: 'NEX VOI 教育云桌面方案', image: 'nex-education.jpg',
+      alt: '师生在教学机房开展实训',
+      summary: 'NEX VOI 采用管理机模式快速部署教学机房。终端在本地运行教学软件，管理员在云端统一管理桌面镜像和策略。一台终端可配置多套镜像，方便不同课程共用同一间机房。',
+      usage: '教师可按课表切换通识课、编程和 3D 实训所需的桌面环境。无纸化考试时统一切换到考试镜像，平时隐藏该镜像，避免学生误操作。'
     },
     'cloud-office': {
       title: '云桌面办公场景解决方案', image: 'solutions-office.png',
@@ -39,10 +40,13 @@
     const main = document.querySelector('.scenario-detail');
     document.title = scene.title + ' · 紫光汇智';
     main.querySelector('h1').textContent = scene.title;
-    main.querySelector('.solutions-banner p').textContent = key === 'operations'
-      ? '视频监控运维' : scene.title.startsWith('云桌面') ? '云桌面综合解决方案' : '无人机综合解决方案';
-    main.querySelector('img').src = 'assets/' + scene.image;
-    const [summary, usage] = main.querySelectorAll('article p');
+    const category = scene.title.startsWith('智飞无人机') ? '无人机综合解决方案' : '云桌面综合解决方案';
+    main.querySelector('.solutions-banner p').textContent = key === 'operations' ? '视频监控运维' : category;
+    main.querySelector('.education-details').hidden = key !== 'cloud-education';
+    const image = main.querySelector('img');
+    image.src = 'assets/' + scene.image;
+    image.alt = scene.alt || '';
+    const [summary, usage] = main.querySelectorAll(':scope > article p');
     summary.textContent = scene.summary;
     usage.textContent = scene.usage;
   }
