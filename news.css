@@ -65,13 +65,19 @@
 .ip-list .story-link p { -webkit-line-clamp: 2; }
 .story-detail {
   width: 1200px;
-  margin: 88px auto 100px;
-  font: 300 16px/24px MiSans, sans-serif;
+  margin: 82px auto 100px;
+  font: 400 16px/28px MiSans, sans-serif;
   color: black;
 }
 .story-detail h2 {
-  margin-bottom: 49px;
   text-align: center;
-  font: 600 32px/40px MiSans, sans-serif;
+  font: 700 26px/40px MiSans, sans-serif;
 }
-.story-detail img { margin-block: 24px; object-fit: cover; }
+.story-detail h3 {
+  margin-top: 44px;
+  text-align: center;
+  font: 600 18px/28px MiSans, sans-serif;
+}
+.story-detail .story-lead { margin-top: 20px; }
+.story-detail img { display: block; width: 1136px; height: 640px; margin: 24px auto 0; object-fit: cover; }
+.story-detail p:not(.story-lead) { margin-top: 26px; }

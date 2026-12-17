@@ -8,10 +8,10 @@
   <link rel="icon" href="assets/e5d047227f037d89.svg">
   <link rel="stylesheet" href="style.css?v=design1217">
   <link rel="stylesheet" href="templates.css?v=1">
-  <link rel="stylesheet" href="profile.css?v=design1217">
-  <link rel="stylesheet" href="news.css?v=article1217">
+  <link rel="stylesheet" href="profile.css?v=carousel1217">
+  <link rel="stylesheet" href="news.css?v=detail1217">
   <link rel="stylesheet" href="player.css"><script src="player.js" defer></script>
-  <script src="news.js?v=article1217" defer></script>
+  <script src="news.js?v=detail1217" defer></script>
 <link rel="stylesheet" href="menu.css?v=design1217"></head>
 <body class="template-page">
 <header><a class="home-logo" href="index.html" aria-label="紫光汇智，返回首页"><div class="logo" role="img" aria-label="紫光汇智 UNISSENSE"><img src="assets/e5d047227f037d89.svg" style="position:absolute;left:0;top:0" alt=""><div class="logotype"><img src="assets/52ee59670fc697f0.svg" style="" alt=""><img src="assets/b689a1113a0fe204.svg" style="" alt=""><img src="assets/c3927b98e7ff6f48.svg" style="" alt=""><img src="assets/918d2b7580c09f14.svg" style="" alt=""></div><img src="assets/7575e67cc8b1678c.svg" style="position:absolute;left:34.1px;top:17.49px" alt=""></div></a><nav aria-label="主导航" class="site-nav">
@@ -81,15 +81,24 @@
       </div>
       <section>
         <h2>依托集团技术底座，深耕行业场景</h2>
-        <div class="profile-abilities">
-          <img src="assets/profile-skills.png" width="600" height="900" alt="">
-          <ol>
-            <li><h3><span>01</span>专业化的解决方案能力</h3><p>基于集团在芯片、数字基础设施、云平台、人工智能、视觉感知等方面的技术能力，提供深入行业的一站式数字化解决方案。</p></li>
-            <li><h3><span>02</span>多元化的产品服务能力</h3><p>深度响应市场需求，为客户提供云桌面、智能会议、无人机应用、信创终端等一系列云与智能产品的销售、运营与服务。</p></li>
-            <li><h3><span>03</span>技术驱动的软件开发能力</h3><p>基于人工智能、物联网、大数据、云计算等领域的技术积累，专注于行业定制开发、AI 应用研发等核心软件的研发与创新。</p></li>
-            <li><h3><span>04</span>高标准的项目管理能力</h3><p>拥有专业认证的项目管理人员团队，运用数字化项目管理系统与完善的项目管理体系，保障信息化项目的管理及交付能力。</p></li>
-            <li><h3><span>05</span>智能制造能力</h3><p>位于重庆市两江新区鱼复园区，占地面积高达136亩。专注于产品的智能制造，其高度的自动化水平、全面的数字化管理以及工业物联网的...</p></li>
-          </ol>
+        <div class="profile-abilities" aria-roledescription="轮播">
+          <div class="profile-abilities-nav" role="tablist" aria-label="能力切换">
+            <button type="button" role="tab"><img src="assets/five/01.png" width="74" height="96" alt=""></button>
+            <button type="button" role="tab"><img src="assets/five/02.png" width="74" height="96" alt=""></button>
+            <button type="button" role="tab"><img src="assets/five/03.png" width="74" height="96" alt=""></button>
+            <button type="button" role="tab"><img src="assets/five/04.png" width="74" height="96" alt=""></button>
+            <button type="button" role="tab"><img src="assets/five/05.png" width="74" height="96" alt=""></button>
+          </div>
+          <div class="profile-abilities-stage">
+            <img class="profile-abilities-hero" src="assets/five/01.png" width="600" height="900" alt="">
+            <ol class="profile-abilities-socials">
+              <li><span>01</span><h3>专业化的解决方案能力</h3><p>基于集团在芯片、数字基础设施、云平台、人工智能、视觉感知等方面的技术能力，提供深入行业的一站式数字化解决方案。</p></li>
+              <li><span>02</span><h3>多元化的产品服务能力</h3><p>深度响应市场需求，为客户提供云桌面、智能会议、无人机应用、信创终端等一系列云与智能产品的销售、运营与服务。</p></li>
+              <li><span>03</span><h3>技术驱动的软件开发能力</h3><p>基于人工智能、物联网、大数据、云计算等领域的技术积累，专注于行业定制开发、AI 应用研发等核心软件的研发与创新。</p></li>
+              <li><span>04</span><h3>高标准的项目管理能力</h3><p>拥有专业认证的项目管理人员团队，运用数字化项目管理系统与完善的项目管理体系，保障信息化项目的管理及交付能力。</p></li>
+              <li><span>05</span><h3>智能制造能力</h3><p>位于重庆市两江新区鱼复园区，占地面积高达136亩。专注于产品的智能制造，其高度的自动化水平、全面的数字化管理以及工业物联网的融合应用。</p></li>
+            </ol>
+          </div>
         </div>
       </section>
       <section>
@@ -235,8 +244,10 @@
   </div>
   <article class="story-detail" hidden>
     <h2></h2>
-    <p></p>
-    <img width="1200" height="675" alt="">
+    <h3></h3>
+    <p class="story-lead"></p>
+    <img width="1136" height="640" alt="">
+    <h3></h3>
     <p></p>
   </article>
 </main>
