@@ -1,3 +1,6 @@
+.video-card img { object-fit: cover; }
+.film-dialog.portrait { width: min(88vw, 59vh); }
+.film-dialog.portrait video { aspect-ratio: 1080 / 1608; }
 .video-card button {
   position: absolute;
   inset: 0;

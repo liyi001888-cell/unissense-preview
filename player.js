@@ -12,6 +12,9 @@
     const button = event.target.closest('button[data-src][aria-haspopup="dialog"]');
     if (!button) return;
     status.hidden = true;
+    const card = button.closest('.video-card');
+    dialog.classList.toggle('portrait', Boolean(card));
+    video.poster = card ? card.querySelector('img').src : 'assets/about-presenter.png';
     video.src = button.dataset.src;
     dialog.showModal();
     video.play().catch(error => {

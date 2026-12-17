@@ -84,9 +84,11 @@
     group.append(...viewport.children);
     const track = document.createElement('div');
     track.className = 'loop-track';
-    track.append(group, cloneForLoop(group));
+    track.append(group);
     viewport.append(track);
     const cycle = group.offsetWidth + parseFloat(getComputedStyle(track).columnGap);
+    const copies = Math.ceil(viewport.clientWidth / cycle);
+    for (let i = 0; i < copies; i++) track.append(cloneForLoop(group));
     const motion = track.animate([
       { transform: 'translateX(0)' },
       { transform: `translateX(${-cycle}px)` }
