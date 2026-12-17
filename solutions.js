@@ -16,6 +16,11 @@
       summary: '按岗位分配桌面资源，集中管理办公应用与终端配置。',
       usage: '新员工入职时分配标准办公桌面，跨工位办公时通过个人账号访问原有工作环境。'
     },
+    'drone-traffic': {
+      title: '智飞无人机交通治理解决方案', image: '68bcc6ee52f8a654.png',
+      summary: '利用无人机从空中查看道路通行情况，将路口和拥堵路段的实时画面传给地面人员。',
+      usage: '在早晚高峰查看车辆排队情况，协助现场人员定位拥堵点，安排交通疏导。'
+    },
     'drone-safety': {
       title: '智飞无人机公共安全解决方案', image: '68bcc6ee52f8a654.png',
       summary: '面向日常巡查与应急救援，利用无人机从空中查看现场情况，为地面人员提供实时画面。',
@@ -27,7 +32,7 @@
       usage: '沿固定航线记录河岸影像，对比不同时段的水面与堤岸情况，标出需要现场复查的位置。'
     },
     operations: {
-      title: '智能运维解决方案', image: 'template-23-2159.raw.png',
+      title: '公安视频智能运维方案', image: 'template-23-2159.raw.png',
       summary: '集中查看视频监控设备的运行状态和异常告警，跟踪故障处理进度。',
       usage: '值班人员根据告警定位异常设备，安排现场排查，修复后复核视频画面并记录处理结果。'
     }
@@ -40,8 +45,8 @@
     const main = document.querySelector('.scenario-detail');
     document.title = scene.title + ' · 紫光汇智';
     main.querySelector('h1').textContent = scene.title;
-    const category = scene.title.startsWith('智飞无人机') ? '无人机综合解决方案' : '云桌面综合解决方案';
-    main.querySelector('.solutions-banner p').textContent = key === 'operations' ? '视频监控运维' : category;
+    const category = scene.title.startsWith('智飞无人机') ? '无人机解决方案' : '云桌面解决方案';
+    main.querySelector('.solutions-banner p').textContent = key === 'operations' ? '智能运维解决方案' : category;
     main.querySelector('.education-details').hidden = key !== 'cloud-education';
     const image = main.querySelector('img');
     image.src = 'assets/' + scene.image;
