@@ -87,7 +87,7 @@
   line-height: 20px;
 }
 .company-image { width: 100%; height: 100%; object-fit: cover; }
-.company-copy { padding: 48px 48px 49px; background: #f7f9fa; }
+.company-copy { padding: 48px 48px 31px; background: #f7f9fa; }
 .company-label { color: #00000073; font-weight: 400; letter-spacing: -.32px; }
 .company h2 {
   margin-top: 8px;
@@ -131,17 +131,17 @@ body:not(.homepage) :is(.company-more, .news-more, .overview-more):is(:hover, :f
 .products { padding: 50px 0 80px; }
 .product-grid {
   display: flex;
-  gap: 18.56px;
+  gap: 16px;
   justify-content: center;
   margin-top: 56px;
 }
 .product-link {
   position: relative;
   isolation: isolate;
-  width: 382.8px;
-  height: 510.4px;
+  width: 389px;
+  height: 519px;
   padding-top: 37.12px;
-  color: white;
+  color: black;
   text-align: center;
   text-decoration: none;
   font-size: 16.24px;
@@ -155,7 +155,7 @@ body:not(.homepage) :is(.company-more, .news-more, .overview-more):is(:hover, :f
   height: 100%;
 }
 .product-link h3 {
-  font-weight: 300;
+  font-weight: 600;
   font-size: 27.84px;
   line-height: 37px;
 }
