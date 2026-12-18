@@ -125,7 +125,9 @@ body:not(:has(#contact-dialog[open])) .site-nav:not(:has([aria-expanded="true"],
 /* 联系我们 · 58:9941 */
 body:has(#contact-dialog[open]) { overflow: hidden; }
 #contact-dialog {
-  width: 1200px;
+  width: 60%;
+  height: 60%;
+  overflow: auto;
   max-width: calc(100% - 32px);
   max-height: calc(100% - 32px);
   padding: 0;
@@ -137,30 +139,37 @@ body:has(#contact-dialog[open]) { overflow: hidden; }
   overscroll-behavior: contain;
 }
 #contact-dialog::backdrop { background: #00000080; }
-#contact-dialog form { padding: 96px 24px 60px; }
-#contact-dialog h2 { font: 400 40px/44px MiSans, sans-serif; outline: none; }
+#contact-dialog form {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px 48px;
+}
+#contact-dialog h2 { font: 400 32px/40px MiSans, sans-serif; outline: none; }
 #contact-description,
 .contact-email {
   color: #595959;
   font: 400 16px/24px MiSans, sans-serif;
 }
-#contact-description { margin: 24px 0 8px; }
-.contact-email { margin: 0 0 32px; }
+#contact-description { margin: 12px 0 8px; }
+.contact-email { margin: 0 0 16px; }
 .contact-email a { color: #920783; text-decoration: none; }
 .contact-email a:hover, .contact-email a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .contact-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px;
+  width: 100%;
   max-width: 693px;
-  margin: auto;
+  margin: 0 auto;
   text-align: left;
 }
-.contact-fields > :nth-child(n+3) { grid-column: 1 / -1; }
+.contact-fields > :is(label, textarea) { grid-column: 1 / -1; }
 .contact-fields :is(input, textarea, label) {
   width: 100%;
   min-width: 0;
-  height: 56px;
+  height: 48px;
   border: 1px solid #d9d9d9;
   padding: 0 12px;
   font: 400 14px/20px MiSans, sans-serif;
@@ -170,9 +179,9 @@ body:has(#contact-dialog[open]) { overflow: hidden; }
   outline: none;
 }
 .contact-fields ::placeholder { color: #00000073; opacity: 1; }
-.contact-fields label { font-size: 12px; line-height: 16px; padding-top: 7px; color: #00000073; }
+.contact-fields label { font-size: 12px; line-height: 16px; padding-top: 3px; color: #00000073; }
 .contact-fields label input { display: block; border: 0; height: 24px; margin-top: 2px; padding: 0 4px; }
-.contact-fields textarea { height: 128px; padding-top: 7px; resize: none; }
+.contact-fields textarea { height: 72px; padding-top: 7px; resize: none; }
 .contact-fields > :focus-within { border-color: #920783; }
 #contact-dialog .contact-close {
   position: absolute;
@@ -190,10 +199,10 @@ body:has(#contact-dialog[open]) { overflow: hidden; }
 #contact-dialog button[type="submit"] {
   display: block;
   width: 187px;
-  height: 48px;
-  margin: 24px auto 0;
+  height: 44px;
+  margin: 16px auto 0;
   background: #262626;
   color: white;
   cursor: pointer;
 }
-#contact-dialog [role="status"] { margin-top: 24px; min-height: 24px; }
+#contact-dialog [role="status"]:not(:empty) { margin-top: 12px; }
