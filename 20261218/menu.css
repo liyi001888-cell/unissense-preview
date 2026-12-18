@@ -49,6 +49,15 @@ header {
   height: 2px;
   background: #920783;
 }
+body:has(#contact-dialog[open]) .site-nav .nav-group:last-child > button::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  width: 64px;
+  height: 2px;
+  background: #920783;
+}
 .nav-group > [aria-current="page"]::after { width: 64px; }
 .site-nav ul {
   position: absolute;
