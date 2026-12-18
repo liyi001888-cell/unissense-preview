@@ -95,7 +95,7 @@
   }
 
   function selectSection() {
-    const selected = links.find(link => link.hash === location.hash) || links[1];
+    const selected = links.find(link => link.hash === location.hash) || links[0];
     banner.textContent = selected.textContent;
     for (const link of links) {
       if (link === selected) link.setAttribute('aria-current', 'page');
@@ -108,54 +108,4 @@
   }
   window.addEventListener('hashchange', selectSection);
   selectSection();
-
-  const abilities = document.querySelector('.profile-abilities');
-  const nav = abilities.querySelector('.profile-abilities-nav');
-  const buttons = [...nav.querySelectorAll('button')];
-  const hero = abilities.querySelector('img');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 0;
-  let visible = false;
-  let hovering = false;
-  let timer;
-
-  function show(index) {
-    current = index;
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
-    hero.src = buttons[index].dataset.image;
-  }
-
-  function schedule() {
-    clearInterval(timer);
-    if (visible && !document.hidden && !hovering && !nav.matches(':has(:focus-visible)') && !reducedMotion.matches) {
-      timer = setInterval(() => show((current + 1) % buttons.length), 4000);
-    }
-  }
-
-  buttons.forEach((button, index) => {
-    const select = () => {
-      show(index);
-      schedule();
-    };
-    button.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'touch') return;
-      hovering = true;
-      select();
-    });
-    button.addEventListener('focus', select);
-    button.addEventListener('click', select);
-  });
-  nav.addEventListener('pointerleave', () => {
-    hovering = false;
-    schedule();
-  });
-  nav.addEventListener('focusout', () => queueMicrotask(schedule));
-  document.addEventListener('visibilitychange', schedule);
-  reducedMotion.addEventListener('change', schedule);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (visible) buttons.slice(1).forEach(button => { new Image().src = button.dataset.image; });
-    if (!visible) show(0);
-    schedule();
-  }).observe(abilities);
 })();

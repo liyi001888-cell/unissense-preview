@@ -1,10 +1,10 @@
 (() => {
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  function playback(section, apply, pauseOnHover = true) {
+  function playback(section, apply, pauseOnHover = true, isEnabled = () => true) {
     let visible = false;
     const update = () => {
       const interacting = pauseOnHover && section.matches(':hover, :focus-within');
-      apply(visible && !document.hidden && !preference.matches && !interacting);
+      apply(visible && !document.hidden && !preference.matches && !interacting && isEnabled());
     };
     if (pauseOnHover) {
       for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
@@ -12,11 +12,46 @@
       }
     }
     document.addEventListener('visibilitychange', update);
+    section.addEventListener('panelchange', update);
     preference.addEventListener('change', update);
     new IntersectionObserver(entries => {
       visible = entries[entries.length - 1].isIntersecting;
       update();
     }).observe(section);
+  }
+  const newsSection = document.querySelector('.news');
+  const tabs = newsSection?.querySelectorAll('[role="tab"]');
+  if (tabs?.length) {
+    const selectTab = tab => {
+      tabs.forEach(item => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        item.classList.toggle('is-active', selected);
+        document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+      });
+      newsSection.dispatchEvent(new Event('panelchange'));
+      const videoGrid = newsSection.querySelector('.video-grid');
+      videoGrid.dispatchEvent(new Event('panelchange'));
+      if (tab.getAttribute('aria-controls') === 'videos-panel') {
+        videoGrid.dispatchEvent(new Event('panelshown'));
+      }
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', event => {
+        let nextIndex;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = tabs.length - 1;
+        if (nextIndex !== undefined) {
+          event.preventDefault();
+          selectTab(tabs[nextIndex]);
+          tabs[nextIndex].focus();
+        }
+      });
+    });
   }
   function cloneForLoop(element) {
     const copy = element.cloneNode(true);
@@ -77,10 +112,14 @@
     playback(news, playing => {
       clearInterval(timer);
       if (playing) timer = setInterval(() => move(1), 5000);
-    });
+    }, true, () => !news.querySelector('#news-panel').hidden);
   }
   function continuousLoop(viewport, pauseOnHover, pixelsPerSecond) {
     if (!viewport || !viewport.children.length) return;
+    if (viewport.closest('.media-panel')?.hidden) {
+      viewport.addEventListener('panelshown', () => continuousLoop(viewport, pauseOnHover, pixelsPerSecond), { once: true });
+      return;
+    }
     const group = document.createElement('div');
     group.className = 'loop-group';
     group.append(...viewport.children);
@@ -94,10 +133,10 @@
       { transform: `translateX(${-cycle}px)` }
     ], { duration: cycle / pixelsPerSecond * 1000, iterations: Infinity, easing: 'linear' });
     motion.pause();
-    playback(viewport.closest('section'), playing => {
+    playback(viewport, playing => {
       if (playing) motion.play();
       else motion.pause();
-    }, pauseOnHover);
+    }, pauseOnHover, () => !viewport.closest('.media-panel')?.hidden);
   }
   continuousLoop(document.querySelector('.video-grid'), false, 24);
   continuousLoop(document.querySelector('.partner-row'), true, 32);

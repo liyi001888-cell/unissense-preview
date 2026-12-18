@@ -1,38 +1,6 @@
-/* 产品切换和终端筛选在相同的 48px 栏内。 */
-.catalog-bar, .catalog-bar [data-filter] {
-  display: flex;
-  align-items: center;
-  height: 48px;
-}
-.catalog-bar {
-  margin-left: 414px;
-  width: 1144px;
-  color: #000;
-  font: 400 16px/21px MiSans, sans-serif;
-  letter-spacing: -.6px;
-  gap: 31px;
-}
-.catalog-bar button {
-  position: relative;
-  height: 100%;
-  padding: 0;
-  letter-spacing: inherit;
-  background: none;
-  cursor: pointer;
-}
-.catalog-bar button:hover,
-.catalog-bar button[aria-selected="true"],
-.catalog-bar button[aria-pressed="true"] { color: #920783; }
-.catalog-bar button:focus-visible, .terminal-empty button:focus-visible {
+.terminal-filters button:focus-visible, .terminal-empty button:focus-visible {
   outline: 2px solid #920783;
   outline-offset: 3px;
-}
-.catalog-bar .divider, .catalog-bar [data-filter] span::after {
-  content: "";
-  display: block;
-  width: 1px;
-  height: 20px;
-  background: #d9d9d9;
 }
 .terminal-banner, .h3c-banner {
   height: 400px;
@@ -40,6 +8,7 @@
   color: white;
   background: #010211 url("assets/terminal-hero.png") center / cover no-repeat;
 }
+.terminal-banner { background-image: url("images/terminal/tm-hero.jpg"); }
 .terminal-banner h1, .h3c-banner h1 { font: 400 60px/92px MiSans, sans-serif; }
 .terminal-banner p, .h3c-banner p {
   margin-top: 4px;
@@ -47,51 +16,57 @@
   font-size: 20px;
   line-height: 37.5px;
 }
-/* 筛选条保留浅灰 48px，其下网格区域恢复白底，让每张终端卡片自身 #f8f9fc 灰框可见 */
-.terminal-filters { background: linear-gradient(#f8f9fc 0 48px, #fff 48px); }
-.terminal-filters .catalog-bar { justify-content: space-between; }
-.catalog-bar [data-filter], .catalog-bar [data-filter] span { gap: 24px; }
-.catalog-bar [data-filter] span {
-  display: flex;
-  align-items: center;
-  font-weight: 300;
-}
-.catalog-bar [data-filter] button { min-width: 32px; }
-.catalog-bar [data-filter="brand"] button[value="UNISSENSE"] { width: 88px; }
-.catalog-bar [data-filter="architecture"] button:not([value=""]) { min-width: 26px; }
-/* 初始状态只突出品牌的“全部”。 */
-.catalog-bar [data-filter]:not([data-filter="brand"]) button[value=""]:not(:hover) { color: inherit; }
-
-.terminal-grid:not([hidden]) {
-  width: 1200px;
-  margin: auto;
-  padding: 60px 0;
+/* 智能终端列表 */
+.terminal-catalog {
   display: grid;
-  grid-template-columns: repeat(3, 389px);
-  gap: 50px 16px;
-  font: 400 16px/21px MiSans, sans-serif;
-  color: #000;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  width: 1200px;
+  margin: 0 auto;
+  padding: 48px 0 64px;
 }
-.terminal-grid article {
-  position: relative;
-  height: 516px;
-  padding: 16px;
-  background: #f8f9fc;
+.terminal-filters {
+  display: grid;
+  gap: 16px;
+  padding: 0 17px;
 }
-.terminal-grid article:nth-child(n+4):nth-child(-n+6) { background: #f7f8f9; }
-.terminal-grid h2 { font-size: 18px; line-height: 24px; }
-.terminal-grid span {
+.terminal-filters span {
   display: block;
-  width: fit-content;
-  padding: 4px 6px;
-  margin-top: 12px;
-  color: white;
-  background: #434547;
-  font: 400 12px/16px MiSans, sans-serif;
+  margin: 0 0 10px 4px;
+  color: #1a1a1a;
+  font: 500 16px/28px MiSans, sans-serif;
 }
-.terminal-grid img { position: absolute; }
-.terminal-grid h3 { margin-top: 330px; font: inherit; }
-.terminal-grid p { margin-top: 10px; font-weight: 300; width: 358px; }
+.terminal-filters button {
+  display: block;
+  width: 100%;
+  padding: 7px 0 7px 20px;
+  background: transparent;
+  color: #595959;
+  font: 400 16px/22px MiSans, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.terminal-filters button:hover { color: #920783; background: var(--surface-gray); }
+.terminal-filters button[aria-pressed="true"] {
+  box-shadow: inset 3px 0 #920783;
+  background: var(--surface-gray);
+  color: #000;
+  font-weight: 500;
+}
+.terminal-grid:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+  font: 400 16px/24px MiSans, sans-serif;
+  color: #1a1a1a;
+}
+:is(.terminal-grid, .tm-gallery) .tm-card-title { display: flex; align-items: center; gap: 8px; height: 24px; font-size: 20px; line-height: 24px; }
+:is(.terminal-grid, .tm-gallery) .tm-card-title img { position: static; width: 112px; height: 16px; transform: none; }
+:is(.terminal-grid, .tm-gallery) .tm-card-title span { display: inline; width: auto; margin: 0; padding: 0; background: none; color: #404040; font: 400 20px/24px MiSans, sans-serif; }
+:is(.terminal-grid, .tm-gallery) .tm-card-tag { display: block; width: fit-content; margin-top: 12px; padding: 4px 6px; background: #920783; color: #fff; font: 400 12px/16px MiSans, sans-serif; }
+.terminal-grid h3 { font: 500 16px/24px MiSans, sans-serif; }
+.terminal-grid p { margin-top: 8px; font-weight: 300; color: #595959; }
 .terminal-empty {
   padding: 135px 0;
   text-align: center;
@@ -107,15 +82,13 @@
   text-underline-offset: 5px;
 }
 
-.catalog-bar [role="tab"][value="h3c"] { width: 78px; }
-.catalog-bar [role="tab"][value="nex"] { width: 112px; }
 .h3c-banner {
   padding-top: 133px;
   background: linear-gradient(90deg, #080a12 1061px, transparent 1180px, transparent 1510px, #080a12 1649px),
               url("assets/64a8c488d6f0e672.png") 1060px center / 590px auto no-repeat, #080a12;
 }
 .workspace-features {
-  background: #f5f5f5;
+  background: var(--surface-gray);
   height: 524px;
   padding: 40px 360px;
   display: grid;

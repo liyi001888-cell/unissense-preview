@@ -11,6 +11,7 @@
     <form method="dialog">
       <h2 id="contact-title" tabindex="-1" autofocus>联系我们</h2>
       <p id="contact-description">如需了解产品与方案，请留下您的联系信息，我们的专属顾问会与您联系</p>
+      <div class="contact-email">您也可以发送邮件至汇智邮箱：<a href="mailto:1000000000@qq.com">1000000000@qq.com</a>，我们会及时回复您。</div>
       <div class="contact-fields">
         <input name="name" autocomplete="name" aria-label="姓名" placeholder="姓名 *" required>
         <input type="tel" name="phone" autocomplete="tel" aria-label="电话" placeholder="电话 *" required>

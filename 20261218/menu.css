@@ -40,16 +40,9 @@ header {
   white-space: nowrap;
 }
 .nav-group > [aria-expanded="true"]::after,
-.site-nav:not(:has([aria-expanded="true"])) .nav-group > [aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 16px;
-  width: 64px;
-  height: 2px;
-  background: #920783;
-}
-body:has(#contact-dialog[open]) .site-nav .nav-group:last-child > button::after {
+.nav-group > [aria-controls="contact-dialog"]:hover::after,
+body:has(#contact-dialog[open]) .nav-group > [aria-controls="contact-dialog"]::after,
+body:not(:has(#contact-dialog[open])) .site-nav:not(:has([aria-expanded="true"], [aria-controls="contact-dialog"]:hover)) .nav-group > [aria-current="page"]::after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -97,11 +90,12 @@ body:has(#contact-dialog[open]) .site-nav .nav-group:last-child > button::after 
   white-space: nowrap;
 }
 .site-nav li > :is(a,button,span):is(:hover,:focus-visible,[aria-expanded="true"],[aria-pressed="true"]) {
-  background: #f5f5f5;
+  background: var(--surface-gray);
   box-shadow: inset 2px 0 #920783;
   text-decoration: underline;
   text-underline-position: from-font;
 }
+#product-menu a[href="overview.html"] { font-weight: 500; }
 #solution-menu { width: 278px; }
 #solution-menu li + li { margin-top: 16px; }
 #solution-menu li + li::before {
@@ -114,7 +108,7 @@ body:has(#contact-dialog[open]) .site-nav .nav-group:last-child > button::after 
 .scenario-links a {
   min-width: 60px;
   padding: 0 10px;
-  background: #f3f3f3;
+  background: var(--surface-gray);
   text-align: center;
   font: 400 14px/32px MiSans, sans-serif;
   color: inherit;
@@ -146,6 +140,15 @@ body:has(#contact-dialog[open]) { overflow: hidden; }
 #contact-dialog form { padding: 96px 24px 60px; }
 #contact-dialog h2 { font: 400 40px/44px MiSans, sans-serif; outline: none; }
 #contact-description { margin: 24px 0 48px; color: #000000a6; }
+.contact-email {
+  display: block; text-align: center;
+  margin: -24px auto 32px;
+  color: #595959;
+  font-size: 14px;
+  line-height: 24px;
+}
+.contact-email a { color: #920783; text-decoration: none; }
+.contact-email a:hover, .contact-email a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .contact-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

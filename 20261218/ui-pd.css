@@ -6,9 +6,9 @@
    ============================================================ */
 .um-pd { font-family: MiSans, "PingFang SC", sans-serif; color: #1a1a1a; }
 .um-pd .wrap { width: 1200px; margin: 0 auto; }
-.um-pd .pd-head { text-align: center; margin-bottom: 44px; }
+.um-pd .pd-head { text-align: center; margin-bottom: var(--section-title-gap); }
 .um-pd .pd-head h3 { margin: 0; font: 400 40px/53px MiSans, sans-serif; color: #1a1a1a; }
-.um-pd .pd-head p { margin-top: 14px; font: 300 16px/26px MiSans, sans-serif; color: #595959; }
+.um-pd .pd-head p { margin-top: 20px; font: 300 16px/26px MiSans, sans-serif; color: #595959; }
 
 /* ---------- 横幅 1920×400 ---------- */
 .um-pd .pd-hero {
@@ -25,7 +25,6 @@
   background: linear-gradient(90deg, rgba(6,9,16,.82) 0%, rgba(6,9,16,.5) 38%, rgba(6,9,16,.06) 72%, rgba(6,9,16,0) 86%);
 }
 .um-pd .pd-hero .wrap { position: relative; height: 100%; }
-.um-pd .ov-hero-copy { padding-top: 108px; max-width: 840px; }
 /* 解决方案页横幅：无按钮，文字在图片内上下居中 */
 .um-pd .so-hero-copy { position: absolute; left: 0; top: 50%; transform: translateY(-50%); max-width: 840px; }
 .um-pd .pd-hero h2 { margin: 0; font: 400 60px/92px MiSans, sans-serif; color: #fff; }
@@ -43,10 +42,10 @@
 .um-pd .pd-btn.primary { background: #920783; border-color: #920783; }
 
 /* ---------- 业务痛点 ---------- */
-.um-pd .so-pain { padding: 80px 0 72px; border-top: 1px solid #f0f0f0; }
+.um-pd .so-pain { padding: var(--section-title-before) 0 var(--section-edge); }
 .um-pd .so-pain-grid { display: grid; grid-template-columns: 300px 1fr; gap: 60px; align-items: start; }
 .um-pd .so-pain-side h3 { margin: 0; font: 400 40px/53px MiSans, sans-serif; color: #1a1a1a; }
-.um-pd .so-pain-side > p { margin-top: 18px; font: 300 16px/30px MiSans, sans-serif; color: #595959; }
+.um-pd .so-pain-side > p { margin-top: var(--section-title-gap); font: 300 16px/30px MiSans, sans-serif; color: #595959; }
 .um-pd .so-pain-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; }
 .um-pd .so-pain-item {
   position: relative;
@@ -65,9 +64,8 @@
 .um-pd .so-pain-list.one { grid-template-columns: 1fr; }
 
 /* ---------- 解决方案 ---------- */
-.um-pd .so-solution { padding: 80px 0 88px; }
-.um-pd .so-solution .pd-head { margin-bottom: 34px; }
-.um-pd .so-sub { margin-top: 12px; font: 300 16px/28px MiSans, sans-serif; color: #595959; }
+.um-pd .so-solution { padding: var(--section-edge) 0 88px; }
+.um-pd .so-sub { margin-top: 20px; font: 300 16px/28px MiSans, sans-serif; color: #595959; }
 .um-pd .so-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 860px; margin: 0 auto 40px; }
 .um-pd .so-tab {
   position: relative;
@@ -117,11 +115,11 @@
 .um-pd .so-vals.one { grid-template-columns: 1fr; }
 
 /* 方案组成 · 三层架构 */
-.um-pd .so-arch { margin-top: 56px; }
+.um-pd .so-arch { margin-top: 72px; }
 .um-pd .so-arch-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 26px; padding-bottom: 18px; border-bottom: 1px solid #ececec; }
 .um-pd .so-arch-head h4 { margin: 0; font: 500 24px/34px MiSans, sans-serif; color: #1a1a1a; }
 .um-pd .so-arch-head p { max-width: 540px; font: 300 14px/24px MiSans, sans-serif; color: #595959; text-align: right; }
-.um-pd .so-stack { position: relative; margin-top: 28px; padding-left: 172px; }
+.um-pd .so-stack { position: relative; margin-top: 32px; padding-left: 172px; }
 .um-pd .so-stack::before { content: ""; position: absolute; left: 151px; top: 24px; bottom: 34px; width: 2px; background: #eadbe7; }
 .um-pd .so-layer { position: relative; margin-bottom: 16px; }
 .um-pd .so-layer:last-child { margin-bottom: 0; }
@@ -130,14 +128,14 @@
 .um-pd .so-layer-tag b { display: block; margin-top: 4px; font: 600 18px/26px MiSans, sans-serif; color: #1a1a1a; }
 .um-pd .so-layer-tag span { display: block; margin-top: 2px; font: 400 13px/20px MiSans, sans-serif; color: #8c8c8c; }
 .um-pd .so-layer-tag::after { content: ""; position: absolute; right: -6px; top: 22px; width: 9px; height: 9px; background: #fff; border: 2px solid #920783; }
-.um-pd .so-layer-body { padding: 22px 24px; border: 1px solid #ececec; background: #fafafa; }
+.um-pd .so-layer-body { padding: 22px 24px; border: 1px solid #ececec; background: var(--surface-gray); }
 .um-pd .so-layer-body.split { display: grid; grid-template-columns: minmax(0, 1fr) 1fr; gap: 24px; align-items: center; }
 .um-pd .so-prods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .um-pd .so-prods.two { grid-template-columns: repeat(2, 1fr); }
 .um-pd .so-node { display: flex; align-items: center; gap: 14px; min-height: 96px; padding: 12px 14px; background: #fff; border: 1px solid #ececec; }
 .um-pd .so-node-img { position: relative; flex: 0 0 96px; width: 96px; height: 70px; display: flex; align-items: center; justify-content: center; }
 .um-pd .so-node-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.um-pd .so-node-img.ico { background: #f5f5f5; }
+.um-pd .so-node-img.ico { background: var(--surface-gray); }
 .um-pd .so-node-img.ico img { width: 32px; height: 32px; display: block; }
 .um-pd .so-node b { display: block; font: 600 16px/24px MiSans, sans-serif; color: #1a1a1a; }
 .um-pd .so-node span { display: block; margin-top: 4px; font: 400 13px/21px MiSans, sans-serif; color: #595959; }
@@ -147,42 +145,84 @@
 .um-pd .so-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .um-pd .so-chips span { padding: 5px 14px; border: 1px solid #e6e6e6; background: #fff; font: 400 13px/20px MiSans, sans-serif; color: #595959; }
 
+/* ---------- 终端详情：产品展示 ---------- */
+.tm-intro {
+  display: grid;
+  grid-template-columns: 600px 1fr;
+  gap: 38px;
+  padding: 66px 0 var(--section-edge);
+}
+.tm-description h2 { font: 500 32px/40px MiSans, sans-serif; }
+.tm-description p { margin-top: 24px; font: 400 20px/40px MiSans, sans-serif; }
+.tm-gallery {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 450px;
+  padding: 24px 24px 16px;
+  background: var(--surface-gray);
+}
+.tm-switch {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+}
+.tm-switch input {
+  appearance: none;
+  width: 48px;
+  height: 40px;
+  margin: 0;
+  cursor: pointer;
+  color: #c6c9d1;
+  background: linear-gradient(currentColor, currentColor) center / 36px 4px no-repeat;
+}
+.tm-switch input:checked { color: #920783; }
+.tm-switch input:focus-visible { outline: 2px solid #920783; }
+/* 点击当前图片也可选中另一张。 */
+.tm-switch label {
+  display: none;
+  position: absolute;
+  inset: 64px 0;
+  cursor: pointer;
+}
+.tm-switch input:checked + label { display: grid; place-items: center; }
+.tm-switch img { width: 416px; height: 310px; object-fit: contain; mix-blend-mode: multiply; }
+
 /* ---------- 终端详情：主要特性 / 产品规格 / 配件 ---------- */
-.um-pd .u2-feats, .um-pd .u2-spec-sec { padding: 76px 0 64px; }
-/* 主要特性（icon+文字）：整幅浅灰底（UI 规范 #f5f5f5），特性卡片去外框线 */
-.um-pd .u2-feats { background: #f5f5f5; }
-.um-pd .u2-spec-sec { padding: 64px 0 76px; }
-.um-pd .u2-feat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
-.um-pd .u2-feat { padding: 32px 24px 28px; border: 0; text-align: center; }
+.um-pd .u2-feats, .um-pd .u2-spec-sec { padding: var(--section-edge) 0; }
+.um-pd .u2-spec-sec { background: var(--surface-gray); }
+
+.um-pd .u2-feat-grid { background: #fff; }
+.um-pd .u2-feat { padding: 32px 24px 28px; text-align: center; }
 .um-pd .u2-feat-ico { width: 56px; height: 56px; margin: 0 auto 18px; display: flex; align-items: center; justify-content: center; background: transparent; }
-.um-pd .u2-feat-ico svg { width: 28px; height: 28px; display: block; }
 .um-pd .u2-feat b { display: block; font: 600 18px/26px MiSans, sans-serif; color: #1a1a1a; }
-.um-pd .u2-feat p { margin-top: 10px; font: 400 14px/25.6px MiSans, sans-serif; color: #595959; }
-.um-pd .u2-spec-card { border: 1px solid #ececec; margin-top: 24px; }
-.um-pd .u2-spec-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 28px; border-bottom: 1px solid #ececec; background: #fafafa; }
+.um-pd .u2-feat-grid, .um-pd .u2-spec-card { border: 1px solid #ececec; }
+.um-pd .u2-spec-grid, .um-pd .u2-spec-note { background: #fff; }
+.um-pd .u2-spec-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 28px; border-bottom: 1px solid #ececec; background: var(--surface-gray); }
 .um-pd .u2-spec-head b { display: block; font: 500 20px/28px MiSans, sans-serif; color: #1a1a1a; }
 .um-pd .u2-spec-head span { display: block; margin-top: 4px; font: 400 13px/20px MiSans, sans-serif; color: #8c8c8c; }
 .um-pd .u2-spec-head em { font-style: normal; font: 400 13px/20px MiSans, sans-serif; color: #920783; white-space: nowrap; }
-.um-pd .u2-spec-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
-.um-pd .u2-spec-item { padding: 26px 28px; border-right: 1px solid #f0f0f0; }
-.um-pd .u2-spec-item:last-child { border-right: 0; }
+.um-pd .u2-feat-grid, .um-pd .u2-spec-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.um-pd .u2-spec-item { padding: 26px 28px; }
+.um-pd .u2-feat:not(:last-child), .um-pd .u2-spec-item:not(:last-child) { border-right: 1px solid #f0f0f0; }
 .um-pd .u2-spec-item > span { display: block; font: 400 12px/20px MiSans, sans-serif; color: #8c8c8c; letter-spacing: .04em; }
 .um-pd .u2-spec-item > b { display: block; margin-top: 8px; font: 500 20px/28px MiSans, sans-serif; color: #1a1a1a; }
 .um-pd .u2-spec-ico { width: 36px; height: 36px; margin-bottom: 14px; display: flex; align-items: center; }
+.um-pd .u2-feat-ico svg,
 .um-pd .u2-spec-ico svg { width: 34px; height: 34px; display: block; }
 .um-pd .u2-spec-item em { display: block; margin-top: 8px; font: 400 13px/21px MiSans, sans-serif; font-style: normal; color: #8c8c8c; }
 .um-pd .u2-spec-note { padding: 14px 28px 18px; border-top: 1px solid #f0f0f0; font: 400 13px/21px MiSans, sans-serif; color: #8c8c8c; }
-.um-pd .u2-acc { padding: 76px 0; }
+
 .um-pd .u2-acc-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .um-pd .u2-acc-specs span { padding: 5px 14px; border: 1px solid #e6e6e6; font: 400 13px/20px MiSans, sans-serif; color: #1a1a1a; }
 
 /* ---------- 图文简介（终端配件等） ---------- */
 /* 显示器介绍区：浅灰背景覆盖整个介绍部分（去掉仅图片后的局部灰框） */
-.um-pd .cd-intro { padding: 76px 0 64px; background: #f8f9fc; }
-.um-pd .cd-intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) 600px; gap: 40px; align-items: center; }
+.um-pd .cd-intro { padding: var(--section-edge) 0; background: var(--surface-gray); }
+.um-pd .cd-intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) 600px; gap: 40px; align-items: start; }
 .um-pd .cd-intro-grid.textonly { grid-template-columns: 1fr; }
 .um-pd .cd-intro-copy h3 { margin: 0; font: 400 40px/53px MiSans, sans-serif; color: #1a1a1a; }
-.um-pd .cd-intro-copy .cd-sub { margin-top: 14px; font: 400 20px/30px MiSans, sans-serif; color: #920783; }
+.um-pd .cd-intro-copy .cd-sub { margin-top: var(--section-title-gap); font: 400 20px/30px MiSans, sans-serif; color: #920783; }
 .um-pd .cd-intro-copy .cd-desc { margin-top: 16px; max-width: 900px; font: 300 16px/30px MiSans, sans-serif; color: #595959; }
 .um-pd .cd-intro-img {
   width: 600px;
@@ -197,7 +237,7 @@
 .um-pd .cd-intro-img img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
 
 /* ---------- 使用场景（终端详情：3 列 389×389，超出横向轮播） ---------- */
-.um-pd .cd-scenes-sec { padding: 0 0 84px; }
+.um-pd .cd-scenes-sec { padding: var(--section-edge) 0; }
 .um-pd .scene-carousel { position: relative; width: 1199px; margin: 0 auto; }
 .um-pd .cd-scenes {
   display: grid;
