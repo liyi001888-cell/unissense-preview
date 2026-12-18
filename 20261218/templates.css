@@ -1,0 +1,5 @@
+@font-face{font-family:MiSans;src:url("fonts/MiSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:MiSans;src:url("fonts/MiSans-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:MiSans;src:url("fonts/MiSans-Semibold.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:MiSans;src:url("fonts/MiSans-Demibold.ttf") format("truetype");font-weight:550;font-display:swap}
+.template-page{width:1920px;zoom:calc(100vw / 1920px);-webkit-font-smoothing:antialiased}.figma-node{margin:0;padding:0;box-sizing:border-box}.figma-text{white-space:pre-wrap;overflow-wrap:normal;word-break:normal}.template-page main{width:1920px}

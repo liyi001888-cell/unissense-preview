@@ -1,0 +1,54 @@
+.about-content:has(.profile:not([hidden])) { margin-block: 0; }
+.profile { padding-top: 50px; font: 300 16px/26px MiSans, sans-serif; }
+.profile h2, .profile h3 { font: 400 24px/32px MiSans, sans-serif; }
+.profile > section { padding: 100px 0 50px; }
+.profile > section > h2 { text-align: center; font-size: 40px; line-height: 53px; margin-bottom: 50px; }
+.profile-intro, .profile-abilities { display: flex; background: #f7f9fa; }
+.profile-intro { margin-bottom: 50px; }
+.profile-intro > div { padding: 56px 48px 0; }
+.profile-intro h2 { color: #b01e86; margin-bottom: 16px; }
+.profile > section:has(.profile-abilities) > h2 { color: #1a1a1a; }
+.profile-abilities-hero { width: 600px; height: 900px; object-fit: cover; }
+.profile-abilities-nav { flex: 1; display: grid; grid-template-rows: repeat(5, 180px); }
+.profile-abilities-nav button {
+  padding: 0 24px;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+  font: 300 16px/26px MiSans, sans-serif;
+}
+.profile-abilities-nav strong { display: flex; align-items: center; gap: 8px; font: 500 24px/32px MiSans, sans-serif; }
+.profile-abilities-nav strong span { padding: 0 6px; background: #ddd; font: 600 16px/24px MiSans, sans-serif; }
+.profile-abilities-nav [aria-pressed="true"] { background: #eef4ff; }
+.profile-abilities-nav [aria-pressed="true"] strong span { background: #0080ff; color: white; }
+.profile-abilities-nav button:focus-visible { outline: 2px solid #0080ff; outline-offset: -2px; }
+.ability-description { display: -webkit-box; margin-top: 16px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.profile-group article { display: flex; align-items: center; gap: 58px; background: #f7f9fa; }
+.profile-group article:not(:first-child) { margin-top: 24px; }
+.profile-group article > div { width: 718px; }
+.profile-group h3 { font-size: 30px; line-height: 40px; }
+.profile-group p { font-weight: 400; line-height: 24px; margin: 12px 0; min-height: 72px; color: #000000d9; }
+.profile-group a { display: flex; width: fit-content; gap: 8px; align-items: center; height: 36px; color: inherit; }
+.profile-group a:hover { color: #980080; }
+.profile-group dl { display: flex; height: 95px; margin: 0; background: #f4f4f4; text-align: center; }
+.profile-group dl div { flex: 1; display: flex; flex-direction: column-reverse; justify-content: center; gap: 6px; }
+.profile-group dt { color: #8d8fa0; font: 400 14px/20px MiSans, sans-serif; }
+.profile-group dd { margin: 0; font-size: 28px; line-height: 37px; color: #2a2438; }
+.profile-org { display: flex; gap: 24px; }
+.profile-org > div { width: 588px; height: 113px; background: #f7f9fa; display: flex; gap: 16px; padding-left: 26px; align-items: center; }
+.profile-org img { box-sizing: content-box; padding: 21px 27px; background: white; }
+.profile-org p { margin-top: 12px; line-height: 24px; color: #000000d9; }
+.profile-branches { position: relative; width: 612px; height: 69px; margin: 3px auto 38px; border: solid #3388ff; border-width: 0 2px 2px; color: #3388ff; display: flex; align-items: end; justify-content: space-between; padding: 0 18px 10px; font: 400 18px/24px MiSans, sans-serif; }
+.profile-branches::before, .profile-branches::after { content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); }
+.profile-branches::before { width: 3px; height: 25px; background: currentColor; }
+.profile-branches::after { margin-top: 23px; border: 6px solid transparent; border-top: 9px solid; }
+.profile-ecosystem { height: 198px; padding-top: 29px; text-align: center; background: #f7f9fa url(assets/profile-ecosystem.png) center / 100% 100% no-repeat; }
+.profile-ecosystem img { margin: 0 auto 20px; }
+.profile-ecosystem p { width: 932px; margin: 12px auto 0; font-size: 14px; line-height: 19px; color: #1a1a1a; }
+.profile > .profile-core { padding: 64px 0 101px; }
+.profile > .profile-core > h2 { margin-bottom: 43px; }
+.profile-core > div { display: flex; gap: 16px; }
+.profile-core article { position: relative; color: white; isolation: isolate; }
+.profile-core article::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#001631cc,transparent 45%,transparent 83%,#000c); }
+.profile-core h3, .profile-core p { position: absolute; z-index: 1; left: 22px; bottom: 17px; letter-spacing: -.6px; }
+.profile-core p { top: 32px; left: 25px; font: 600 30px/52px MiSans, sans-serif; }

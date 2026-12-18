@@ -1,0 +1,133 @@
+/* ============================================================
+   官网 UI 版 · 产品模块（UI 风格页：产品总览 / 云桌面 / 智能终端 / 智听云 / 智能运维 / 智飞低空应用）
+   基准：1920 设计宽整页缩放；MiSans；直角、无投影；横幅 1920×400；
+   标题 60/92，说明 20/37.5，区块标题 40/53，内容宽 1200
+   ============================================================ */
+.um-page main { font-family: MiSans, "PingFang SC", sans-serif; color: #1a1a1a; }
+
+/* ---------- 横幅 1920×400 ---------- */
+.um-banner {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  background: #0a0c12 center / cover no-repeat;
+  color: #fff;
+}
+.um-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(6,9,16,.86) 0%, rgba(6,9,16,.56) 36%, rgba(6,9,16,.08) 70%, rgba(6,9,16,0) 86%);
+}
+.um-banner .um-banner-in { position: relative; width: 1200px; margin: 0 auto; padding-top: 112px; }
+.um-banner h1 { margin: 0; font: 400 60px/92px MiSans, sans-serif; color: #fff; }
+.um-banner .um-banner-p { margin-top: 4px; max-width: 600px; font: 400 20px/37.5px MiSans, sans-serif; color: rgba(255,255,255,.9); }
+
+/* ---------- 通用区块 ---------- */
+.um-sec { padding: 78px 0; }
+.um-sec.um-gray { background: #f5f5f5; }
+.um-wrap { width: 1200px; margin: 0 auto; }
+.um-head { text-align: center; margin-bottom: 56px; }
+.um-head h2 { margin: 0; font: 400 40px/53px MiSans, sans-serif; color: #1a1a1a; }
+.um-head p { margin: 16px auto 0; max-width: 880px; font: 300 16px/30px MiSans, sans-serif; color: #595959; }
+
+/* ---------- 产品简介 ---------- */
+.um-intro { text-align: center; }
+.um-intro h2 { margin: 0; font: 400 40px/53px MiSans, sans-serif; color: #1a1a1a; }
+.um-intro .um-sub { margin-top: 14px; font: 400 20px/30px MiSans, sans-serif; color: #920783; }
+.um-intro .um-desc { margin: 16px auto 0; max-width: 900px; font: 300 16px/30px MiSans, sans-serif; color: #595959; }
+
+/* ---------- 核心能力 ---------- */
+.um-caps { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 16px; row-gap: 44px; }
+.um-caps.cols3 { grid-template-columns: repeat(3, 1fr); }
+.um-caps.cols5 { grid-template-columns: repeat(5, 1fr); }
+.um-cap { text-align: center; padding: 0 24px; }
+.um-cap-ico { width: 70px; height: 70px; margin: 0 auto 22px; display: flex; align-items: center; justify-content: center; }
+.um-cap-ico img { width: 62px; height: 62px; display: block; }
+.um-cap h3 { margin: 0; font: 600 18px/26px MiSans, sans-serif; color: #000; }
+.um-cap p { margin-top: 10px; font: 400 14px/25.6px MiSans, sans-serif; color: #595959; }
+
+/* ---------- 主要特性（对齐 UI 原版：内容区 1203 居中，文字 745 + 间距 58 + 右图 400×225） ---------- */
+.um-feats { width: 1203px; margin-left: -1.5px; }
+.um-feat {
+  display: grid;
+  grid-template-columns: 745px 400px;
+  column-gap: 58px;
+  align-items: start;
+  padding: 46px 0;
+  border: 0;
+}
+.um-feat:first-child { padding-top: 0; }
+.um-feat:last-child { padding-bottom: 0; }
+.um-feat-copy { min-width: 0; }
+.um-feat h3 { margin: 0; font: 600 24px/34px MiSans, sans-serif; color: #1a1a1a; }
+.um-feat p { margin-top: 14px; font: 300 16px/30px MiSans, sans-serif; color: #595959; }
+.um-feat-img { grid-column: 2; justify-self: end; }
+.um-feat-img img { width: 400px; height: 225px; object-fit: cover; display: block; }
+
+/* ---------- 使用场景 ---------- */
+.um-scenes { display: grid; grid-template-columns: repeat(3, 389px); justify-content: center; gap: 16px; }
+.um-scene { position: relative; display: block; overflow: hidden; background: #111; color: #fff; text-decoration: none; }
+.um-scene img { width: 389px; height: 389px; object-fit: cover; display: block; }
+.um-scene-mask {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 26px 24px 22px;
+  background: linear-gradient(0deg, rgba(0,0,0,.82), rgba(0,0,0,0));
+}
+.um-scene-mask b { display: block; font: 600 20px/28px MiSans, sans-serif; }
+.um-scene-mask span { display: block; margin-top: 6px; font: 400 14px/22px MiSans, sans-serif; opacity: .88; }
+
+/* ---------- 智能终端：整卡可点击（沿用 UI 卡片模板：389×516、#f8f9fc 灰底）/ H3C 终端系列即将上架 ---------- */
+.terminal-grid h3 { margin-top: 316px; }
+.terminal-grid .tm-card {
+  position: relative;
+  display: block;
+  height: 516px;
+  padding: 16px;
+  background: #f8f9fc;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.terminal-grid .tm-card:focus-visible {
+  outline: 2px solid #920783;
+  outline-offset: 2px;
+}
+/* 终端卡片产品图在当前尺寸基础上再缩到 90%，以图片自身中心等比缩放（中心保持居中） */
+.terminal-grid .tm-card img { transform: scale(.9); }
+.terminal-grid article.terminal-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #1a1a1a;
+}
+.terminal-soon i {
+  margin-bottom: 10px;
+  font: 600 13px/20px MiSans, sans-serif;
+  font-style: normal;
+  letter-spacing: .2em;
+  color: #920783;
+}
+.terminal-soon b { font: 500 22px/32px MiSans, sans-serif; }
+.terminal-soon p { margin-top: 8px; width: auto; font: 300 15px/24px MiSans, sans-serif; color: #595959; }
+
+/* 云桌面：H3C / NEX 面板沿用 UI 的 [data-desktop] 显隐逻辑 */
+.um-page [data-desktop][hidden] { display: none; }
+
+/* 云桌面 / 解决方案产品切换栏目条：按 UI 规范整幅浅灰底、56 高、18px，无底边线 */
+main > .catalog-bar {
+  width: 100%;
+  height: 56px;
+  margin-left: 0;
+  padding-left: 414px;
+  box-sizing: border-box;
+  background: #f8f9fc;
+  font-size: 18px;
+  line-height: 24px;
+  border: 0;
+}
+main > .catalog-bar [role="tab"][value="h3c"],
+main > .catalog-bar [role="tab"][value="nex"] { width: auto; white-space: nowrap; }

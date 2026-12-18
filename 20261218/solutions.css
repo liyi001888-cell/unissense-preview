@@ -1,0 +1,19 @@
+.solutions-banner {
+  height: 400px;
+  padding: 133px 0 0 411px;
+  background: #000 url('images/overview/overview-banner.png') center / cover no-repeat;
+  color: white;
+}
+.solutions-banner h1 { font: 400 60px/92px MiSans, sans-serif; }
+.solutions-banner p { margin-top: 4px; font-size: 20px; line-height: 37.5px; }
+.scenario-detail article {
+  display: flex;
+  align-items: center;
+  width: 1200px;
+  gap: 48px;
+  margin: 100px auto;
+}
+.scenario-detail article img { object-fit: cover; }
+.scenario-detail article h2 { margin-bottom: 16px; font: 500 24px/32px MiSans, sans-serif; }
+.scenario-detail article p { font: 300 16px/26px MiSans, sans-serif; }
+.scenario-detail article p + h2 { margin-top: 32px; }

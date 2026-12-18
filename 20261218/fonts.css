@@ -1,0 +1,18 @@
+/* 产品 / 解决方案页面统一字体：
+   fonts/ 内 MiSans，字重按 UI 规范 Light 300 / Regular 400 / Medium 500 / Semibold 600 */
+@font-face{font-family:MiSans;src:url("fonts/MiSans-Light.ttf") format("truetype");font-weight:300;font-display:swap}
+@font-face{font-family:MiSans;src:url("fonts/MiSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:MiSans;src:url("fonts/MiSans-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:MiSans;src:url("fonts/MiSans-Semibold.ttf") format("truetype");font-weight:600;font-display:swap}
+
+.template-page,
+.template-page button,
+.template-page input,
+.template-page select,
+.template-page textarea {
+  font-family: MiSans, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* 终端卡片标题、页脚栏目标题不使用 UA 默认 Bold 700，统一为 Semibold 600 */
+.template-page .terminal-grid h2 { font-weight: 600; }
+.template-page .brand-intro h3 { font-weight: 600; }
